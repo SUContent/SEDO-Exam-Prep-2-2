@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    triggers {
-        // Това е еквивалент на "on: push: branches: [ develop ]"
-    }
-
     environment {
         DOTNET_VERSION = '6.0.x'
     }
