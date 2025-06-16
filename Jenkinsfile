@@ -1,30 +1,15 @@
 pipeline {
     agent any
 
-    environment {
-        DOTNET_VERSION = '6.0.x'
-    }
-
-    stages {
-        stage('Setup .NET') {
-            steps {
-                bat 'wget https://dot.net/v1/dotnet-install.sh'
-                bat 'chmod +x dotnet-install.sh'
-                bat './dotnet-install.sh --version 6.0.100'
-                // Добави .NET в PATH, ако е нужно
-                bat 'export PATH=$HOME/.dotnet:$PATH'
-            }
-        }
-
         stage('Restore dependencies') {
             steps {
-                bat '$HOME/.dotnet/dotnet restore'
+                bat 'dot net restore '
             }
         }
 
         stage('Build The Application') {
             steps {
-                bat '$HOME/.dotnet/dotnet build --no-restore'
+                bat  'dotnet build --no-restore'
             }
         }
 
