@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/5 * * * *') // Jenkins няма native push тригър, но това проверява всеки 5 минути
+    }
+
+    environment {
+        DOTNET_VERSION = '6.0.x'
+    }
+
+    stages {
+       
+        stage('Restore dependencies') {
+            steps {
+                sh '$HOME/.dotnet/dotnet restore'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh '$HOME/.dotnet/dotnet build --no-restore'
+            }
+        }
+
+        stage('Run tests') {
+            steps {
+                sh 'dotnet test  --no-build --verbosity normal'
+            }
+        }
+    }
+}
