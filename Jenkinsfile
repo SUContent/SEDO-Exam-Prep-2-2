@@ -1,10 +1,25 @@
 pipeline {
     agent any
 
+    environment {
+        DOTNET_ROOT = "${HOME}/.dotnet"
+        PATH = "${HOME}/.dotnet:${PATH}"
+    }
+
     stages {
         stage('Checkout the repository') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Install .NET SDK') {
+            steps {
+                sh '''
+                    wget https://dot.net/v1/dotnet-install.sh
+                    chmod +x dotnet-install.sh
+                    ./dotnet-install.sh --channel 6.0
+                '''
             }
         }
 
@@ -14,19 +29,19 @@ pipeline {
             }
         }
 
-
         stage('Build the project') {
             steps {
-                sh 'dotnet build'
+                sh 'dotnet build --no-restore'
             }
         }
 
         stage('Run tests') {
             steps {
-                sh 'dotnet test'
+                sh 'dotnet test --no-build --verbosity normal'
             }
         }
     }
+
     post {
         always {
             echo 'Pipeline completed'
