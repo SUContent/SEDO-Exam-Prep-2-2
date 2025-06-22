@@ -16,7 +16,7 @@ pipeline {
         stage('Install .NET SDK') {
             steps {
                 sh '''
-                    wget https://dot.net/v1/dotnet-install.sh
+                    curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
                     chmod +x dotnet-install.sh
                     ./dotnet-install.sh --channel 6.0
                 '''
