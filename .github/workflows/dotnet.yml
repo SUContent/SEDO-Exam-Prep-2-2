@@ -1,0 +1,39 @@
+name: Build_and_Test
+
+on:
+  push:
+    branches:
+      - develop
+      - staging
+
+jobs:
+  build_and_test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Debug folder structure
+      run: ls -R
+      
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 6.0.x
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build solution
+      run: dotnet build --no-restore
+
+    - name: Run Unit Tests
+      if: github.ref == 'refs/heads/develop'
+      run: dotnet test **/*UnitTests.csproj --no-build --verbosity normal
+        
+    - name: Run Integration Tests
+      if: github.ref == 'refs/heads/staging'
+      run: dotnet test **/HouseRentingSystem.Tests.csproj --no-build --verbosity normal
+
