@@ -27,4 +27,4 @@ jobs:
       run: dotnet build --no-restore
       
     - name: Test
-      run: dotnet test --no-build --verbosity normal D:\Projects\SEDO-Exam-Prep-2-2\HouseRentingSystem.UnitTests
+      run: dotnet test --no-build --verbosity normal ./HouseRentingSystem.UnitTests/HouseRentingSystem.UnitTests.csproj
